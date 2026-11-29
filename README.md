@@ -1,4 +1,12 @@
 # Disaster Response Center (Node.js + Express + PostgreSQL)
+<img width="1328" height="680" alt="image" src="https://github.com/user-attachments/assets/145b6207-c27e-4c62-8816-93377c5aef24" />
+<img width="1346" height="663" alt="image" src="https://github.com/user-attachments/assets/0e109c2f-e765-4b33-8abc-0b2b46537d80" />
+<img width="1350" height="669" alt="image" src="https://github.com/user-attachments/assets/7685fe87-db1c-4f82-97f4-8f21b78038e4" />
+<img width="1335" height="637" alt="image" src="https://github.com/user-attachments/assets/50708987-2512-4f02-8ebf-964b16b09268" />
+<img width="1336" height="634" alt="image" src="https://github.com/user-attachments/assets/b91eaabd-1545-4450-a190-bf0934db006a" />
+
+
+
 
 ## Setup with pgAdmin
 1. Install Node.js (v18 or newer) from nodejs.org.
