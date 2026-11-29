@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Disaster Response Center</title>
+<style>
+:root{--navy:#0b2545;--navy2:#13315c;--bg:#eef1f5;--card:#fff;--line:#d5dbe3;--tx:#1b2733;--mut:#5d6b7a;--red:#c62828;--org:#e65100;--amb:#f9a825;--grn:#2e7d32;--blu:#1565c0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+a{color:var(--blu)}
+:focus-visible{outline:3px solid var(--blu);outline-offset:2px}
+header{background:var(--navy);color:#fff}
+.top{max-width:1100px;margin:0 auto;padding:14px 16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.brand{display:flex;gap:12px;align-items:center}
+.logo{width:42px;height:42px;border-radius:8px;background:var(--red);display:grid;place-items:center;font-size:22px}
+.brand h1{margin:0;font-size:19px;font-weight:700}.brand p{margin:0;font-size:13px;color:#b8c7dc}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;cursor:pointer}
+.btn{padding:9px 16px;border-radius:6px;border:1px solid transparent;font-weight:600}
+.btn.red{background:var(--red);color:#fff}.btn.ghost{background:transparent;color:#fff;border-color:#6d84a6}
+.btn.pri{background:var(--navy2);color:#fff}.btn.out{background:#fff;color:var(--tx);border-color:var(--line)}
+nav{background:var(--navy2)}
+nav div{max-width:1100px;margin:0 auto;padding:0 16px;display:flex;overflow-x:auto}
+nav button{background:none;border:0;border-bottom:3px solid transparent;color:#c9d6e8;padding:11px 16px;white-space:nowrap}
+nav button.on{color:#fff;border-bottom-color:var(--amb);font-weight:600}
+#alert{background:var(--red);color:#fff;text-align:center;padding:8px 16px;font-weight:600}
+#err{background:#fff3cd;color:#664d03;text-align:center;padding:8px 16px}
+.wrap{max-width:1100px;margin:0 auto;padding:16px}
+.safety{font-size:13px;color:var(--mut);margin:0 0 12px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--navy2);border-radius:6px;padding:10px 14px}
+.stat b{font-size:26px;display:block;line-height:1.2}.stat span{font-size:13px;color:var(--mut)}
+.stat.r{border-left-color:var(--red)}.stat.o{border-left-color:var(--org)}.stat.g{border-left-color:var(--grn)}.stat.a{border-left-color:var(--amb)}
+.cols{display:grid;grid-template-columns:2fr 1fr;gap:14px}
+@media(max-width:820px){.cols{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:6px;margin-bottom:14px}
+.panel>h2{margin:0;padding:11px 14px;font-size:15px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pad{padding:12px 14px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;padding:12px 14px;border-bottom:1px solid var(--line)}
+.tools input,.tools select{padding:8px;border:1px solid var(--line);border-radius:6px;font:inherit;background:#fff}
+.tools input{flex:1 1 200px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:13px;color:var(--mut);font-weight:600;background:#f6f8fa;padding:8px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td small{color:var(--mut)}
+td.act{white-space:nowrap;text-align:right}
+.lnk{background:none;border:0;color:var(--blu);padding:2px 6px}.lnk.del{color:var(--red)}
+.b{display:inline-block;padding:1px 9px;border-radius:4px;font-size:12px;font-weight:700;color:#fff}
+.b.Critical{background:var(--red)}.b.High{background:var(--org)}.b.Medium{background:var(--amb);color:#3b2a00}.b.Low{background:var(--grn)}
+.st{display:inline-block;padding:0 8px;border:1px solid var(--line);border-radius:99px;font-size:13px;background:#f6f8fa;white-space:nowrap}
+.bar{height:8px;background:#e3e8ee;border-radius:4px;overflow:hidden;margin-top:4px;min-width:90px}
+.bar i{display:block;height:100%}.bar .g{background:var(--grn)}.bar .o{background:var(--org)}.bar .r{background:var(--red)}
+.empty{padding:20px 14px;color:var(--mut)}
+.feed{list-style:none;margin:0;padding:0}.feed li{padding:8px 14px;border-bottom:1px solid var(--line);font-size:14px}.feed li:last-child{border:0}.feed small{display:block;color:var(--mut)}
+dialog{border:0;border-radius:8px;padding:0;width:min(560px,94vw);box-shadow:0 10px 40px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(11,37,69,.55)}
+dialog h3{margin:0;padding:14px 18px;background:var(--navy);color:#fff;font-size:17px}
+.fb{padding:16px 18px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fb label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:var(--mut)}
+.fb label.w{grid-column:1/-1}
+.fb input,.fb select,.fb textarea{padding:9px;border:1px solid var(--line);border-radius:6px;font:inherit;color:var(--tx);font-weight:400}
+.fa{padding:12px 18px;display:flex;gap:8px;justify-content:flex-end;border-top:1px solid var(--line)}
+.derr{margin:0 18px 12px;color:var(--red);font-size:14px}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:6px}
+@media(max-width:520px){.fb{grid-template-columns:1fr}}
+</style></head>
+<body>
+<header><div class="top">
+  <div class="brand"><div class="logo">🛟</div><div><h1>Disaster Response Center</h1><p>Incident reporting and relief coordination</p></div></div>
+  <div class="btns"><button class="btn red" id="bReport">Report an incident</button><button class="btn ghost" id="bLogin">Staff login</button></div>
+</div>
+<nav><div id="nav"></div></nav></header>
+<div id="alert" hidden></div><div id="err" hidden></div>
+
+<main class="wrap">
+<p class="safety">In a life-threatening emergency, call your local emergency number first. This portal is for coordination.</p>
+
+<section id="dash">
+  <div class="stats" id="stats"></div>
+  <div class="cols">
+    <div class="panel"><h2>Open incidents, most severe first</h2><div id="dInc"></div></div>
+    <div>
+      <div class="panel"><h2>Shelter capacity</h2><div id="dSh"></div></div>
+      <div class="panel" id="pLow" hidden><h2>Supplies below minimum</h2><div id="dLow"></div></div>
+      <div class="panel" id="pAct" hidden><h2>Recent activity</h2><ul class="feed" id="dAct"></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="incidents" hidden><div class="panel">
+  <h2>Incidents <button class="btn pri" data-a="incidents" data-admin>Add incident</button></h2>
+  <div class="tools"><input id="q" type="search" placeholder="Search title or location"><select id="fs"><option value="">All severities</option><option>Critical</option><option>High</option><option>Medium</option><option>Low</option></select><select id="fst"><option value="">All statuses</option><option>Reported</option><option>Verified</option><option>In progress</option><option>Resolved</option></select><button class="btn out" id="bCsv">Export CSV</button></div>
+  <div id="tInc"></div></div></section>
+<section id="volunteers" hidden><div class="panel"><h2>Volunteers <button class="btn pri" data-a="volunteers">Add volunteer</button></h2><div id="tVol"></div></div></section>
+<section id="resources" hidden><div class="panel"><h2>Relief supplies <button class="btn pri" data-a="resources">Add item</button></h2><div id="tRes"></div></div></section>
+<section id="shelters" hidden><div class="panel"><h2>Shelters <button class="btn pri" data-a="shelters" data-admin>Add shelter</button></h2><div id="tSh"></div></div></section>
+</main>
+
+<dialog id="dlg"><form id="dF"><h3 id="dT"></h3><div class="fb" id="dB"></div><p class="derr" id="dE" hidden></p>
+<div class="fa"><button type="button" class="btn out" id="dX">Cancel</button><button class="btn red" id="dS">Save</button></div></form></dialog>
+<dialog id="lg"><form id="lF"><h3>Staff login</h3><div class="fb"><label class="w">Password<input type="password" id="pw" required autocomplete="current-password"></label></div><p class="derr" id="lE" hidden></p>
+<div class="fa"><button type="button" class="btn out" id="lX">Cancel</button><button class="btn pri">Log in</button></div></form></dialog>
+<div id="toast" hidden></div>
+
+<script>
+const $=s=>document.querySelector(s),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let token=sessionStorage.getItem('t')||'',tab='dash',D={incidents:[],shelters:[],volunteers:[],resources:[],activity:[]};
+const admin=()=>!!token;
+
+async function api(m,u,b){
+  const r=await fetch('/api/'+u,{method:m,headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:b?JSON.stringify(b):undefined});
+  const j=await r.json().catch(()=>({}));
+  if(r.status===401&&token&&u!=='login'){token='';sessionStorage.removeItem('t');toast('Session expired. Please log in again.');load()}
+  if(!r.ok)throw new Error(j.error||'Request failed');return j;
+}
+async function load(){
+  try{
+    const jobs=[api('GET','incidents'),api('GET','shelters')];
+    if(admin())jobs.push(api('GET','volunteers'),api('GET','resources'),api('GET','activity'));
+    const r=await Promise.all(jobs);
+    D.incidents=r[0];D.shelters=r[1];
+    if(admin())[D.volunteers,D.resources,D.activity]=r.slice(2);else D.volunteers=D.resources=D.activity=[];
+    $('#err').hidden=true;
+  }catch(e){if(token)return;$('#err').hidden=false;$('#err').textContent='Cannot reach the server: '+e.message}
+  render();
+}
+function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,3500)}
+
+const OPT={type:['Flood','Earthquake','Fire','Storm','Landslide','Medical emergency','Other'],severity:['Low','Medium','High','Critical'],status:['Reported','Verified','In progress','Resolved'],skill:['Medical','Search & rescue','Logistics','Food & water','Transport','Communications','Other'],vstatus:['Available','Deployed','Off duty'],category:['Food','Water','Medical','Shelter','Equipment','Fuel']};
+const DEF={severity:'Medium',status:'Reported',vstatus:'Available'};
+const NAME={incidents:'incident',volunteers:'volunteer',shelters:'shelter',resources:'resource'};
+// [column, label, input type, required, options key]
+const F={
+  incidents:[['title','Title','text',1],['type','Type','select',1,'type'],['severity','Severity','select',1,'severity'],['status','Status','select',1,'status'],['location','Location','text',1],['latitude','Latitude','number'],['longitude','Longitude','number'],['reporter_name','Your name','text'],['reporter_phone','Phone','text'],['description','Details','textarea']],
+  volunteers:[['name','Full name','text',1],['phone','Phone','text',1],['skill','Skill','select',1,'skill'],['status','Status','select',1,'vstatus'],['incident_id','Assigned incident','incident']],
+  shelters:[['name','Shelter name','text',1],['location','Location','text',1],['capacity','Capacity (beds)','number',1],['occupied','Currently occupied','number',1],['contact','Contact','text']],
+  resources:[['name','Item','text',1],['category','Category','select',1,'category'],['quantity','Quantity in stock','number',1],['unit','Unit (litres, packs…)','text',1],['location','Stored at','text'],['min_level','Minimum level','number',1]]
+};
+
+const ago=d=>{const m=Math.round((Date.now()-new Date(d))/6e4);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' d ago'};
+const sev=s=>`<span class="b ${esc(s)}">${esc(s)}</span>`,chip=s=>`<span class="st">${esc(s)}</span>`;
+const bar=(v,m)=>{const p=m?Math.min(100,Math.round(v/m*100)):0;return `<div class="bar"><i class="${p>=90?'r':p>=70?'o':'g'}" style="width:${p}%"></i></div>`};
+const RANK={Critical:0,High:1,Medium:2,Low:3};
+const COLS={
+  incidents:[['Incident',r=>`<b>${esc(r.title)}</b><br><small>${esc(r.type)}</small>`],['Severity',r=>sev(r.severity)],['Status',r=>chip(r.status)],['Location',r=>esc(r.location)+(r.latitude!=null&&r.longitude!=null?` <a target="_blank" rel="noopener" href="https://www.openstreetmap.org/?mlat=${r.latitude}&mlon=${r.longitude}#map=15/${r.latitude}/${r.longitude}">Map</a>`:'')],['Reported',r=>ago(r.created_at)]],
+  volunteers:[['Volunteer',r=>`<b>${esc(r.name)}</b><br><small>${esc(r.phone)}</small>`],['Skill',r=>esc(r.skill)],['Status',r=>chip(r.status)],['Assigned to',r=>esc(D.incidents.find(i=>i.id===r.incident_id)?.title||'Not assigned')]],
+  resources:[['Item',r=>`<b>${esc(r.name)}</b><br><small>${esc(r.category)}</small>`],['In stock',r=>`${r.quantity} ${esc(r.unit)}${r.quantity<r.min_level?' <span class="b Critical">Low</span>':''}`],['Minimum',r=>r.min_level],['Stored at',r=>esc(r.location||'')]],
+  shelters:[['Shelter',r=>`<b>${esc(r.name)}</b><br><small>${esc(r.contact||'')}</small>`],['Location',r=>esc(r.location)],['Occupancy',r=>`${r.occupied} of ${r.capacity}${bar(r.occupied,r.capacity)}`],['Free beds',r=>r.capacity-r.occupied]]
+};
+function table(ent,rows,cols=COLS[ent],actions=admin()){
+  if(!rows.length)return '<div class="empty">Nothing here yet.</div>';
+  return `<div class="scroll"><table><thead><tr>${cols.map(c=>`<th>${c[0]}</th>`).join('')}${actions?'<th></th>':''}</tr></thead><tbody>${rows.map(r=>`<tr>${cols.map(c=>`<td>${c[1](r)}</td>`).join('')}${actions?`<td class="act"><button class="lnk" data-e="${ent}" data-id="${r.id}">Edit</button><button class="lnk del" data-d="${ent}" data-id="${r.id}">Delete</button></td>`:''}</tr>`).join('')}</tbody></table></div>`;
+}
+const filtered=()=>{const q=$('#q').value.toLowerCase(),a=$('#fs').value,b=$('#fst').value;return D.incidents.filter(i=>(!q||(i.title+i.location).toLowerCase().includes(q))&&(!a||i.severity===a)&&(!b||i.status===b))};
+
+function render(){
+  const tabs=[['dash','Dashboard'],['incidents','Incidents'],['shelters','Shelters']];
+  if(admin())tabs.splice(2,0,['volunteers','Volunteers'],['resources','Supplies']);
+  if(!tabs.some(t=>t[0]===tab))tab='dash';
+  $('#nav').innerHTML=tabs.map(t=>`<button data-t="${t[0]}" class="${t[0]===tab?'on':''}">${t[1]}</button>`).join('');
+  ['dash','incidents','volunteers','resources','shelters'].forEach(s=>$('#'+s).hidden=s!==tab);
+  $('#bLogin').textContent=admin()?'Log out':'Staff login';
+  document.querySelectorAll('[data-admin]').forEach(e=>e.hidden=!admin());
+
+  const open=D.incidents.filter(i=>i.status!=='Resolved'),crit=open.filter(i=>i.severity==='Critical');
+  $('#alert').hidden=!crit.length;$('#alert').textContent=`${crit.length} critical incident${crit.length>1?'s':''} open: ${crit.map(i=>i.title).join(' | ')}`;
+  const cap=D.shelters.reduce((a,s)=>a+s.capacity,0),occ=D.shelters.reduce((a,s)=>a+s.occupied,0);
+  const low=D.resources.filter(r=>r.quantity<r.min_level);
+  $('#stats').innerHTML=[[open.length,'Open incidents',''],[crit.length,'Critical','r'],[cap-occ,'Free shelter beds','g'],...(admin()?[[D.volunteers.filter(v=>v.status==='Available').length,'Volunteers available','a'],[low.length,'Supplies running low','o']]:[])].map(s=>`<div class="stat ${s[2]}"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('');
+  $('#dInc').innerHTML=table('incidents',open.slice().sort((a,b)=>RANK[a.severity]-RANK[b.severity]||new Date(b.created_at)-new Date(a.created_at)).slice(0,8),COLS.incidents.slice(0,4),false);
+  $('#dSh').innerHTML=D.shelters.map(s=>`<div class="pad"><b>${esc(s.name)}</b><br><small>${s.occupied} of ${s.capacity} beds used</small>${bar(s.occupied,s.capacity)}</div>`).join('')||'<div class="empty">No shelters listed.</div>';
+  $('#pLow').hidden=!admin()||!low.length;$('#dLow').innerHTML=low.map(r=>`<div class="pad"><b>${esc(r.name)}</b>: ${r.quantity} ${esc(r.unit)} <small>(minimum ${r.min_level})</small></div>`).join('');
+  $('#pAct').hidden=!admin();$('#dAct').innerHTML=D.activity.map(a=>`<li>${esc(a.message)}<small>${ago(a.created_at)}</small></li>`).join('');
+  $('#tInc').innerHTML=table('incidents',filtered());
+  $('#tVol').innerHTML=table('volunteers',D.volunteers);$('#tRes').innerHTML=table('resources',D.resources);$('#tSh').innerHTML=table('shelters',D.shelters);
+}
+
+function openForm(ent,id,pub){
+  const row=id?D[ent].find(r=>r.id==id):null,f=$('#dF');
+  f.dataset.ent=ent;f.dataset.id=id||'';f.dataset.pub=pub?'1':'';
+  $('#dT').textContent=pub?'Report an incident':(row?'Edit ':'Add ')+NAME[ent];
+  $('#dB').innerHTML=F[ent].filter(x=>!(pub&&x[0]==='status')).map(([n,l,t,req,o])=>{
+    const v=row?row[n]??'':'';let inp;
+    if(t==='select')inp=`<select name="${n}">${OPT[o].map(x=>`<option ${x===(v||DEF[o])?'selected':''}>${x}</option>`).join('')}</select>`;
+    else if(t==='incident')inp=`<select name="${n}"><option value="">Not assigned</option>${D.incidents.filter(i=>i.status!=='Resolved'||i.id===v).map(i=>`<option value="${i.id}" ${i.id===v?'selected':''}>${esc(i.title)}</option>`).join('')}</select>`;
+    else if(t==='textarea')inp=`<textarea name="${n}" rows="3">${esc(v)}</textarea>`;
+    else inp=`<input name="${n}" type="${t}" ${t==='number'?'step="any"':''} value="${esc(v)}" ${req?'required':''}>`;
+    return `<label class="${t==='textarea'||n==='title'||n==='location'&&ent==='incidents'?'w':''}">${l}${req?' *':''}${inp}</label>`}).join('');
+  $('#dE').hidden=true;$('#dlg').showModal();
+}
+$('#dF').onsubmit=async e=>{
+  e.preventDefault();const f=e.target,b={};new FormData(f).forEach((v,k)=>b[k]=v);
+  try{f.dataset.id?await api('PUT',`${f.dataset.ent}/${f.dataset.id}`,b):await api('POST',f.dataset.ent,b);
+    $('#dlg').close();toast(f.dataset.pub?'Report received. Thank you.':'Saved.');load()}
+  catch(err){$('#dE').hidden=false;$('#dE').textContent=err.message}
+};
+$('#dX').onclick=()=>$('#dlg').close();$('#lX').onclick=()=>$('#lg').close();
+$('#bReport').onclick=()=>openForm('incidents',null,!admin());
+$('#bLogin').onclick=()=>{if(admin()){token='';sessionStorage.removeItem('t');load()}else{$('#pw').value='';$('#lE').hidden=true;$('#lg').showModal()}};
+$('#lF').onsubmit=async e=>{e.preventDefault();try{token=(await api('POST','login',{password:$('#pw').value})).token;sessionStorage.setItem('t',token);$('#lg').close();load()}catch(err){$('#lE').hidden=false;$('#lE').textContent=err.message}};
+document.addEventListener('click',async e=>{
+  const d=e.target.dataset;
+  if(d.t){tab=d.t;render()}
+  if(d.a)openForm(d.a);
+  if(d.e)openForm(d.e,d.id);
+  if(d.d&&confirm('Delete this '+NAME[d.d]+'? This cannot be undone.')){try{await api('DELETE',`${d.d}/${d.id}`);toast('Deleted.');load()}catch(err){toast(err.message)}}
+});
+['q','fs','fst'].forEach(i=>$('#'+i).addEventListener('input',render));
+$('#bCsv').onclick=()=>{
+  const rows=filtered(),h=['id','title','type','severity','status','location','latitude','longitude','reporter_name','reporter_phone','description','created_at'];
+  const c=v=>`"${String(v??'').replace(/"/g,'""')}"`;
+  const blob=new Blob([[h.join(','),...rows.map(r=>h.map(k=>c(r[k])).join(','))].join('\n')],{type:'text/csv'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='incidents.csv';a.click();
+};
+load();setInterval(()=>{if(!$('#dlg').open&&!$('#lg').open)load()},20000);
+</script></body></html>

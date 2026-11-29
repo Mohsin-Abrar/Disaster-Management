@@ -1,0 +1,8 @@
+{
+  "name": "disaster-management",
+  "version": "1.0.0",
+  "description": "Disaster response coordination portal (Node.js + Express + PostgreSQL)",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "dependencies": { "dotenv": "^16.4.5", "express": "^4.19.2", "pg": "^8.12.0" }
+}
